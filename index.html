@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Project Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="logo">TaskFlow</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="analytics">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-page="projects">
+                <span class="nav-icon">📁</span>
+                <span class="nav-text">Projects</span>
+            </a>
+            <a href="#" class="nav-item" data-page="tasks">
+                <span class="nav-icon">✓</span>
+                <span class="nav-text">Tasks</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search...">
+            </div>
+            <div class="top-nav-right">
+                <button class="icon-btn notification-btn">
+                    <span class="notification-icon">🔔</span>
+                </button>
+                <div class="user-avatar">JD</div>
+            </div>
+        </header>
+
+        <!-- Page Content Container -->
+        <div class="content-container">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <h2 class="page-title">Welcome back, Kshitij!</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📁</div>
+                        <div class="stat-details">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">Total Projects</div>
+                            <div class="stat-growth positive">+12%</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-details">
+                            <div class="stat-value">18</div>
+                            <div class="stat-label">Active Tasks</div>
+                            <div class="stat-growth positive">+5%</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-details">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Completed</div>
+                            <div class="stat-growth positive">+23%</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-details">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Team Members</div>
+                            <div class="stat-growth positive">+2</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-avatar">UR</div>
+                            <div class="activity-content">
+                                <div class="activity-text"><strong>Udit Rajput</strong> completed the Mobile App Design project</div>
+                                <div class="activity-time">2 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-avatar">GY</div>
+                            <div class="activity-content">
+                                <div class="activity-text"><strong>Gaurav Yadav</strong> added new task to Website Redesign</div>
+                                <div class="activity-time">4 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-avatar">SD</div>
+                            <div class="activity-content">
+                                <div class="activity-text"><strong>Soumyadyuti Dey</strong> commented on Dashboard Update</div>
+                                <div class="activity-time">5 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-avatar">SP</div>
+                            <div class="activity-content">
+                                <div class="activity-text"><strong>Salil Pal</strong> uploaded new files to Cloud Storage</div>
+                                <div class="activity-time">Yesterday</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-avatar">IR</div>
+                            <div class="activity-content">
+                                <div class="activity-text"><strong>Irfan Khan</strong> invited 2 new team members</div>
+                                <div class="activity-time">Yesterday</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div id="analytics-page" class="page">
+                <h2 class="page-title">Analytics Dashboard</h2>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3 class="card-title">Revenue Overview</h3>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3 class="card-title">User Growth</h3>
+                        <div class="growth-stats">
+                            <div class="growth-item">
+                                <div class="growth-label">Active Users</div>
+                                <div class="growth-value">2,543</div>
+                            </div>
+                            <div class="growth-item">
+                                <div class="growth-label">New Users This Month</div>
+                                <div class="growth-value">487</div>
+                            </div>
+                            <div class="growth-item">
+                                <div class="growth-label">Growth Rate</div>
+                                <div class="growth-value positive">+18.3%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3 class="card-title">Traffic Sources</h3>
+                        <div class="traffic-sources">
+                            <div class="traffic-item">
+                                <div class="traffic-circle" style="width: 80px; height: 80px;"></div>
+                                <div class="traffic-info">
+                                    <div class="traffic-label">Direct</div>
+                                    <div class="traffic-percentage">35%</div>
+                                </div>
+                            </div>
+                            <div class="traffic-item">
+                                <div class="traffic-circle" style="width: 90px; height: 90px;"></div>
+                                <div class="traffic-info">
+                                    <div class="traffic-label">Organic</div>
+                                    <div class="traffic-percentage">45%</div>
+                                </div>
+                            </div>
+                            <div class="traffic-item">
+                                <div class="traffic-circle" style="width: 60px; height: 60px;"></div>
+                                <div class="traffic-info">
+                                    <div class="traffic-label">Social</div>
+                                    <div class="traffic-percentage">20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Page -->
+            <div id="projects-page" class="page">
+                <h2 class="page-title">Projects</h2>
+                
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">Mobile App Design</h3>
+                            <span class="badge badge-success">Completed</span>
+                        </div>
+                        <p class="project-description">Redesign of the main mobile application interface</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="project-footer">
+                            <div class="project-progress">100%</div>
+                            <div class="team-avatars">
+                                <div class="team-avatar">JS</div>
+                                <div class="team-avatar">SC</div>
+                                <div class="team-avatar">MJ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">Website Redesign</h3>
+                            <span class="badge badge-warning">In Progress</span>
+                        </div>
+                        <p class="project-description">Complete overhaul of company website</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="project-footer">
+                            <div class="project-progress">65%</div>
+                            <div class="team-avatars">
+                                <div class="team-avatar">ED</div>
+                                <div class="team-avatar">AW</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">Cloud Migration</h3>
+                            <span class="badge badge-danger">Pending</span>
+                        </div>
+                        <p class="project-description">Migration of legacy systems to cloud infrastructure</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%;"></div>
+                        </div>
+                        <div class="project-footer">
+                            <div class="project-progress">20%</div>
+                            <div class="team-avatars">
+                                <div class="team-avatar">JS</div>
+                                <div class="team-avatar">MJ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">AI Dashboard Module</h3>
+                            <span class="badge badge-warning">In Progress</span>
+                        </div>
+                        <p class="project-description">New AI-powered analytics dashboard component</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%;"></div>
+                        </div>
+                        <div class="project-footer">
+                            <div class="project-progress">45%</div>
+                            <div class="team-avatars">
+                                <div class="team-avatar">SC</div>
+                                <div class="team-avatar">ED</div>
+                                <div class="team-avatar">AW</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks Page -->
+            <div id="tasks-page" class="page">
+                <h2 class="page-title">My Tasks</h2>
+                
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="in-progress">In Progress</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <div class="tasks-list">
+                    <div class="task-item" data-status="pending">
+                        <input type="checkbox" class="task-checkbox">
+                        <div class="task-content">
+                            <div class="task-header">
+                                <h4 class="task-title">Design system documentation</h4>
+                                <span class="badge badge-danger">High</span>
+                            </div>
+                            <p class="task-description">Create comprehensive documentation for UI components</p>
+                            <div class="task-footer">
+                                <span class="task-due">Due: Nov 10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-item" data-status="in-progress">
+                        <input type="checkbox" class="task-checkbox">
+                        <div class="task-content">
+                            <div class="task-header">
+                                <h4 class="task-title">API integration testing</h4>
+                                <span class="badge badge-warning">Medium</span>
+                            </div>
+                            <p class="task-description">Test all endpoints with new authentication system</p>
+                            <div class="task-footer">
+                                <span class="task-due">Due: Nov 8</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-item" data-status="completed">
+                        <input type="checkbox" class="task-checkbox" checked>
+                        <div class="task-content">
+                            <div class="task-header">
+                                <h4 class="task-title">Database optimization</h4>
+                                <span class="badge badge-success">Low</span>
+                            </div>
+                            <p class="task-description">Implement query optimization for reports</p>
+                            <div class="task-footer">
+                                <span class="task-due">Due: Nov 5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-item" data-status="pending">
+                        <input type="checkbox" class="task-checkbox">
+                        <div class="task-content">
+                            <div class="task-header">
+                                <h4 class="task-title">Client presentation prep</h4>
+                                <span class="badge badge-danger">High</span>
+                            </div>
+                            <p class="task-description">Prepare slides for Q4 stakeholder meeting</p>
+                            <div class="task-footer">
+                                <span class="task-due">Due: Nov 7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page">
+                <h2 class="page-title">Settings</h2>
+                
+                <div class="settings-grid">
+                    <div class="settings-section">
+                        <h3 class="settings-title">Account Settings</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" value="Kshitij Mehta">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" value="kshitijmehta251@gmail.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-input" value="+91 9263508987">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-title">Preferences</h3>
+                        <div class="settings-form">
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="emailNotif" checked>
+                                <label for="emailNotif">Email Notifications</label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="darkMode">
+                                <label for="darkMode">Dark Mode</label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="onlineStatus" checked>
+                                <label for="onlineStatus">Show Online Status</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-title">Security</h3>
+                        <div class="settings-form">
+                            <button class="btn btn-primary">Change Password</button>
+                            <button class="btn btn-primary">Two-Factor Authentication</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="danger-zone">
+                    <h3 class="danger-title">Danger Zone</h3>
+                    <button class="btn btn-danger">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
